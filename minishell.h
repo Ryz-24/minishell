@@ -21,7 +21,11 @@ typedef enum e_token_type
 	REDIR_IN,
 	REDIR_OUT,
 	REDIR_APPEND,
-	HEREDOC
+	HEREDOC,
+	AND,
+	OR,
+	LPAREN,
+	RPAREN
 } t_token_type;
 
 typedef enum e_quote_type
@@ -62,7 +66,7 @@ char *read_quoted(char *input, int *i, t_quote_type *quote);
 t_token *create_operator_token(char *input, int *i);
 
 int is_space(char c);
-int is_operator(char c);
+int is_operator(char *s);
 char *strjoin_free(char *s1, char *s2);
 int operator_length(char *s);
 t_token_type operator_type(char *s);

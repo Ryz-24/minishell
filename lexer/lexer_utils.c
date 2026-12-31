@@ -6,9 +6,9 @@ int	is_space(char c)
 		|| c == '\v' || c == '\f' || c == '\r');
 }
 
-int	is_operator(char c)
+int	is_operator(char *s)
 {
-	return (c == '|' || c == '<' || c == '>');
+	return (operator_length(s) > 0);
 }
 
 char	*strjoin_free(char *s1, char *s2)
@@ -20,34 +20,38 @@ char	*strjoin_free(char *s1, char *s2)
 	return (res);
 }
 
-int	operator_length(char *s)
+int operator_length(char *s)
 {
 	if (!s || !s[0])
 		return (0);
-	if ((s[0] == '<' || s[0] == '>') && s[1] == s[0])
+	if (!ft_strncmp(s, "&&", 2) || !ft_strncmp(s, "||", 2))
 		return (2);
-	if (s[0] == '|' || s[0] == '<' || s[0] == '>')
+	if (!ft_strncmp(s, "<<", 2) || !ft_strncmp(s, ">>", 2))
+		return (2);
+	if (ft_strchr("|<>()", s[0]))
 		return (1);
 	return (0);
 }
 
-t_token_type	operator_type(char *s)
+t_token_type operator_type(char *s)
 {
-	if (!s || !s[0])
-		return (WORD);
-	if (s[0] == '|')
+	if (!ft_strcmp(s, "&&"))
+		return (AND);
+	if (!ft_strcmp(s, "||"))
+		return (OR);
+	if (!ft_strcmp(s, "|"))
 		return (PIPE);
-	if (s[0] == '<')
-	{
-		if (s[1] == '<')
-			return (HEREDOC);
+	if (!ft_strcmp(s, "("))
+		return (LPAREN);
+	if (!ft_strcmp(s, ")"))
+		return (RPAREN);
+	if (!ft_strcmp(s, "<<"))
+		return (HEREDOC);
+	if (!ft_strcmp(s, "<"))
 		return (REDIR_IN);
-	}
-	if (s[0] == '>')
-	{
-		if (s[1] == '>')
-			return (REDIR_APPEND);
+	if (!ft_strcmp(s, ">>"))
+		return (REDIR_APPEND);
+	if (!ft_strcmp(s, ">"))
 		return (REDIR_OUT);
-	}
 	return (WORD);
 }

@@ -54,7 +54,7 @@ char	*read_word(char *input, int *i, t_quote_type *quote)
 	if (!buf)
 		return (NULL);
 	*quote = NO_QUOTE;
-	while (input[*i] && !is_space(input[*i]) && !is_operator(input[*i]))
+	while (input[*i] && !is_space(input[*i]) && !is_operator(&input[*i]))
 	{
 		if (!append_piece(&buf, input, i, quote))
 			return (NULL);
@@ -93,7 +93,7 @@ t_token	*lexer(char *input)
 			i++;
 		if (!input[i])
 			break ;
-		if (is_operator(input[i]))
+		if (is_operator(&input[i]))
 			token = create_operator_token(input, &i);
 		else
 			token = word_token(input, &i, &tokens);
