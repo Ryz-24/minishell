@@ -1,9 +1,10 @@
 #include "minishell.h"
 
-static t_cmd *lex_and_parse(char *line)
+static t_node *lex_and_parse(char *line)
 {
 	t_token *tokens;
-	t_cmd *cmds;
+	t_token *curr;
+	t_node *tree;
 
 	tokens = lexer(line);
 	if (!tokens)
@@ -14,14 +15,15 @@ static t_cmd *lex_and_parse(char *line)
 		g_exit_status = 2;
 		return (NULL);
 	}
-	cmds = parse_tokens(tokens);
+	curr = tokens;
+	tree = parse_list(&curr);
 	token_clear(&tokens);
-	return (cmds);
+	return (tree);
 }
 
 void process_input(char *line, char ***envp)
 {
-	t_cmd *cmds;
+	t_node *tree;
 
 	if (check_quotes(line) == 1)
 	{
@@ -29,17 +31,11 @@ void process_input(char *line, char ***envp)
 		g_exit_status = 2;
 		return;
 	}
-	cmds = lex_and_parse(line);
-	if (!cmds)
+	tree = lex_and_parse(line);
+	if (!tree)
 		return;
-	if (expand_commands(cmds, *envp))
-	{
-		cmd_clear(&cmds);
-		g_exit_status = 1;
-		return;
-	}
-	g_exit_status = execute_all(cmds, envp);
-	cmd_clear(&cmds);
+	exec_tree(tree, envp);
+	tree_clear(tree);
 }
 
 char **copy_env(char **envp)

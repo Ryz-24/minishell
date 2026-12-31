@@ -18,6 +18,7 @@ SRC			= main.c \
 			  parser/parser_utils.c \
 			  parser/command.c \
 			  parser/redirection.c \
+			  parser/tree.c \
 			  parser/syntax_checker.c \
 			  expander/expand.c \
 			  expander/expand_var.c \
@@ -30,6 +31,7 @@ SRC			= main.c \
 			  executor/executor_utils.c \
 			  executor/executor_path.c \
 			  executor/executor_sig.c \
+			  executor/exec_tree.c \
 			  executor/heredoc.c \
 			  executor/heredoc_utils.c \
 			  builtins/builtin_cd.c \

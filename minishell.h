@@ -60,6 +60,14 @@ typedef struct s_cmd
 	struct s_cmd *next;
 } t_cmd;
 
+typedef struct s_node
+{
+	t_token_type type;
+	t_cmd *cmds;
+	struct s_node *left;
+	struct s_node *right;
+} t_node;
+
 t_token *lexer(char *input);
 char *read_word(char *input, int *i, t_quote_type *quote);
 char *read_quoted(char *input, int *i, t_quote_type *quote);
@@ -76,7 +84,10 @@ t_token *token_create(t_token_type type, char *value,
 void token_add_back(t_token **list, t_token *tokn);
 void token_clear(t_token **list);
 
-t_cmd *parse_tokens(t_token *tokens);
+t_cmd *parse_tokens(t_token **tok);
+t_node *parse_list(t_token **tok);
+void tree_clear(t_node *node);
+int exec_tree(t_node *node, char ***envp);
 t_cmd *cmd_new(void);
 int cmd_add_arg(t_cmd *cmd, char *arg, t_quote_type quote);
 void cmd_clear(t_cmd **cmds);

@@ -45,27 +45,24 @@ static int	handle_redir(t_cmd *curr, t_token **tok, t_cmd **head)
 	return (0);
 }
 
-t_cmd	*parse_tokens(t_token *tokens)
+t_cmd *parse_tokens(t_token **tok)
 {
-	t_cmd	*head;
-	t_cmd	*curr;
+	t_cmd *head;
+	t_cmd *curr;
 
-	if (!tokens)
-		return (NULL);
 	head = cmd_new();
 	if (!head)
 		return (NULL);
 	curr = head;
-	while (tokens)
+	while (*tok && (*tok)->type != AND && (*tok)->type != OR)
 	{
-		if (tokens->type == WORD && handle_word(curr, tokens, &head))
+		if ((*tok)->type == WORD && handle_word(curr, *tok, &head))
 			return (NULL);
-		else if (is_redirection(tokens->type)
-			&& handle_redir(curr, &tokens, &head))
+		else if (is_redirection((*tok)->type) && handle_redir(curr, tok, &head))
 			return (NULL);
-		else if (tokens->type == PIPE && handle_pipe(&curr, &head))
+		else if ((*tok)->type == PIPE && handle_pipe(&curr, &head))
 			return (NULL);
-		tokens = tokens->next;
+		*tok = (*tok)->next;
 	}
 	return (head);
 }
