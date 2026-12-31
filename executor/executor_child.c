@@ -22,6 +22,8 @@ void run_child(t_cmd *head, int **pipes, int *idx, char ***envp)
 	free_pipes(pipes, idx[1] - 1);
 	if (apply_redirections(cmd->redir))
 		child_exit(head, envp, 1);
+	if (cmd->sub)
+		child_exit(head, envp, exec_tree(cmd->sub, envp));
 	if (!cmd->argv || !cmd->argv[0])
 		child_exit(head, envp, 0);
 	if (is_builtin(cmd->argv[0]))

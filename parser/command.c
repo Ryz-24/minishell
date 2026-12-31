@@ -11,6 +11,7 @@ t_cmd	*cmd_new(void)
 	cmd->quotes = NULL;
 	cmd->redir = NULL;
 	cmd->pipe_to_next = 0;
+	cmd->sub = NULL;
 	cmd->next = NULL;
 	return (cmd);
 }

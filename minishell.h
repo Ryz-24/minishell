@@ -57,6 +57,7 @@ typedef struct s_cmd
 	t_quote_type *quotes;
 	t_redir *redir;
 	int pipe_to_next;
+	struct s_node *sub;
 	struct s_cmd *next;
 } t_cmd;
 

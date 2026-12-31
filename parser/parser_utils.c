@@ -14,7 +14,7 @@ int	argv_len(char **argv)
 
 int	is_redir_only(t_cmd *cmd)
 {
-	return (!cmd->argv && cmd->redir);
+	return (!cmd->argv && !cmd->sub && cmd->redir);
 }
 
 void	cmd_clear(t_cmd **cmds)
@@ -36,6 +36,7 @@ void	cmd_clear(t_cmd **cmds)
 			free((*cmds)->argv);
 		}
 		redir_clear((*cmds)->redir);
+		tree_clear((*cmds)->sub);
 		free((*cmds)->quotes);
 		free(*cmds);
 		*cmds = tmp;

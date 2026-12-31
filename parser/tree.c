@@ -38,7 +38,7 @@ t_node *parse_list(t_token **tok)
     t_token_type type;
 
     left = parse_pipeline(tok);
-    while (left && *tok)
+    while (left && *tok && (*tok)->type != RPAREN)
     {
         type = (*tok)->type;
         *tok = (*tok)->next;
