@@ -49,6 +49,8 @@ int open_heredocs(t_cmd *cmds)
 	cmd = cmds;
 	while (cmd)
 	{
+		if (open_tree_heredocs(cmd->sub))
+			return (1);
 		r = cmd->redir;
 		while (r)
 		{

@@ -21,3 +21,12 @@ int exec_tree(t_node *node, char ***envp)
         return (exec_tree(node->right, envp));
     return (status);
 }
+
+int open_tree_heredocs(t_node *node)
+{
+    if (!node)
+        return (0);
+    if (open_tree_heredocs(node->left) || open_tree_heredocs(node->right))
+        return (1);
+    return (open_heredocs(node->cmds));
+}

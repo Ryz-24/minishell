@@ -90,6 +90,7 @@ t_cmd *parse_tokens(t_token **tok);
 t_node *parse_list(t_token **tok);
 void tree_clear(t_node *node);
 int exec_tree(t_node *node, char ***envp);
+int open_tree_heredocs(t_node *node);
 t_cmd *cmd_new(void);
 int cmd_add_arg(t_cmd *cmd, char *arg, t_quote_type quote);
 void cmd_clear(t_cmd **cmds);

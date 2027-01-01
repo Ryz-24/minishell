@@ -24,6 +24,7 @@ static t_node *lex_and_parse(char *line)
 void process_input(char *line, char ***envp)
 {
 	t_node *tree;
+	int status;
 
 	if (check_quotes(line) == 1)
 	{
@@ -34,7 +35,12 @@ void process_input(char *line, char ***envp)
 	tree = lex_and_parse(line);
 	if (!tree)
 		return;
-	exec_tree(tree, envp);
+	status = g_exit_status;
+	if (!open_tree_heredocs(tree))
+	{
+		g_exit_status = status;
+		exec_tree(tree, envp);
+	}
 	tree_clear(tree);
 }
 

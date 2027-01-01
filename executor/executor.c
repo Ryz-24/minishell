@@ -66,8 +66,6 @@ int execute_all(t_cmd *cmds, char ***envp)
 
 	if (!cmds)
 		return (0);
-	if (open_heredocs(cmds))
-		return (g_exit_status);
 	n = count_cmds(cmds);
 	if (n == 1 && cmds->argv && is_builtin(cmds->argv[0]))
 		return (execute_single_builtin(cmds, envp));
