@@ -12,6 +12,7 @@
 #include <readline/history.h>
 #include "libft/libft.h"
 
+#define STAR 1
 extern int g_exit_status;
 
 typedef enum e_token_type
@@ -113,6 +114,8 @@ char *get_env_value(char *name, char **envp);
 
 int check_quotes(char *input);
 char *strip_quotes(char *str);
+void restore_stars(char *word);
+int add_word(t_cmd *cmd, char *word);
 
 int execute_all(t_cmd *cmds, char ***envp);
 void run_child(t_cmd *head, int **pipes, int *idx, char ***envp);

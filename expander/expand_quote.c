@@ -54,6 +54,11 @@ char	*expand_string(char *str, char **envp)
 			i++;
 		else if (state == '\'')
 			buf = append_char_inc(buf, str, &i);
+		else if (state == 0 && str[i] == '*')
+		{
+			buf = append_char(buf, STAR);
+			i++;
+		}
 		else
 			buf = expand_step(str, buf, &i, envp);
 	}

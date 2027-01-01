@@ -24,6 +24,7 @@ SRC			= main.c \
 			  expander/expand_var.c \
 			  expander/expand_quote.c \
 			  expander/expand_utils.c \
+			  expander/wildcard.c \
 			  executor/executor.c \
 			  executor/executor_child.c \
 			  executor/executor_core.c \

@@ -18,27 +18,36 @@ char	*get_env_value(char *name, char **envp)
 	return (NULL);
 }
 
-static int	expand_argv(t_cmd *cmd, char **envp)
+static int has_quotes(char *word)
 {
-	int		i;
-	char	*new;
+	return (ft_strchr(word, '"') || ft_strchr(word, '\''));
+}
 
+static int expand_argv(t_cmd *cmd, char **envp)
+{
+	int i;
+	int fail;
+	char *new;
+	char **old;
+
+	if (!cmd->argv)
+		return (0);
+	old = cmd->argv;
+	cmd->argv = NULL;
 	i = 0;
-	while (cmd->argv && cmd->argv[i])
+	fail = 0;
+	while (old[i] && !fail)
 	{
-		new = expand_string(cmd->argv[i], envp);
+		new = expand_string(old[i], envp);
 		if (!new)
-			return (1);
-		if (i == 0 && !new[0] && cmd->argv[0][0])
-			free(new);
-		else
-		{
-			free(cmd->argv[i]);
-			cmd->argv[i] = new;
-		}
+			fail = 1;
+		else if (new[0] || has_quotes(old[i]))
+			fail = add_word(cmd, new);
+		free(new);
 		i++;
 	}
-	return (0);
+	ft_free_split(old);
+	return (fail);
 }
 
 static int	expand_redirs(t_cmd *cmd, char **envp)
@@ -54,6 +63,7 @@ static int	expand_redirs(t_cmd *cmd, char **envp)
 			new = expand_string(r->file, envp);
 			if (!new)
 				return (1);
+			restore_stars(new);
 			free(r->file);
 			r->file = new;
 		}
